@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Relationship Animal &mdash; Dr. Scott Conkright</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F5F0E8; --warm-white:#FDFAF4; --ink:#1C1A16; --ink-light:#3D3A33;
+    --muted:#7A7468; --accent:#C17B3F; --accent-light:#E8C49A; --accent-pale:#F7EDE0;
+    --teal:#2E5E5A; --teal-mid:#3D7A75; --border:#DDD5C8;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:"DM Sans",sans-serif;background:var(--cream);color:var(--ink);line-height:1.65;}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px;}
+  h1,h2,h3{font-family:"Playfair Display",serif;}
+  a{color:inherit;}
+  .btn{display:inline-block;font-family:"DM Sans",sans-serif;font-weight:500;font-size:15px;padding:13px 32px;border-radius:6px;border:none;cursor:pointer;text-decoration:none;letter-spacing:.02em;transition:background .18s, transform .12s;}
+  .btn-primary{background:var(--teal);color:var(--cream);}
+  .btn-primary:hover{background:var(--teal-mid);transform:translateY(-1px);}
+  .btn-amber{background:var(--accent);color:var(--warm-white);}
+  .btn-amber:hover{background:#a8632e;transform:translateY(-1px);}
+  .btn-outline{background:transparent;border:1.5px solid var(--teal);color:var(--teal);}
+  .btn-outline:hover{background:var(--teal);color:var(--cream);}
+  .eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:14px;}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:rgba(245,240,232,0.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--border);}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;}
+  .nav-name{font-family:"Playfair Display",serif;font-weight:700;font-size:16px;color:var(--teal);}
+  .nav-links{display:flex;gap:22px;font-size:13.5px;color:var(--ink-light);}
+  .nav-links a{text-decoration:none;}
+  .nav-links a:hover{color:var(--teal);}
+  .nav-cta{font-size:13.5px;}
+  @media (max-width:680px){.nav-links{display:none;}}
+
+  /* HERO */
+  .hero{padding:64px 0 40px;text-align:center;}
+  .hero h1{font-size:clamp(34px,6vw,54px);line-height:1.12;font-weight:700;margin-bottom:18px;}
+  .hero h1 em{font-style:italic;color:var(--teal);}
+  .hero p.sub{font-size:17px;color:var(--ink-light);max-width:560px;margin:0 auto 30px;font-weight:300;}
+  .hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:42px;}
+  .hero-img{width:100%;max-width:880px;margin:0 auto;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(28,26,22,0.12);}
+  .hero-img img{width:100%;display:block;}
+
+  /* SECTION SHELL */
+  section{padding:64px 0;}
+  section.alt{background:var(--warm-white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+  .section-head{text-align:center;max-width:620px;margin:0 auto 40px;}
+  .section-head h2{font-size:clamp(26px,4vw,36px);margin-bottom:12px;}
+  .section-head p{font-size:15.5px;color:var(--ink-light);font-weight:300;}
+
+  /* HOW IT WORKS */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .step{background:var(--warm-white);border:1px solid var(--border);border-radius:10px;padding:26px 22px;text-align:center;}
+  .step-num{width:34px;height:34px;border-radius:50%;background:var(--teal);color:var(--cream);display:flex;align-items:center;justify-content:center;font-weight:700;margin:0 auto 14px;font-family:"Playfair Display",serif;}
+  .step h3{font-size:16px;margin-bottom:8px;}
+  .step p{font-size:13.5px;color:var(--ink-light);font-weight:300;}
+  @media (max-width:720px){.steps{grid-template-columns:1fr;}}
+
+  /* EIGHT GRID */
+  .eight-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  .eight-card{background:var(--cream);border:1px solid var(--border);border-radius:10px;padding:18px 14px;text-align:center;transition:transform .15s, box-shadow .15s;}
+  .eight-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(28,26,22,0.08);}
+  .eight-emoji{font-size:30px;display:block;margin-bottom:8px;}
+  .eight-card h4{font-size:13.5px;margin-bottom:4px;font-family:"DM Sans",sans-serif;font-weight:700;}
+  .eight-card .role{font-size:10.5px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;}
+  .eight-card p{font-size:11.5px;color:var(--muted);line-height:1.5;}
+  @media (max-width:720px){.eight-grid{grid-template-columns:repeat(2,1fr);}}
+
+  /* DROP SECTION */
+  .drop-flex{display:flex;align-items:center;gap:40px;flex-wrap:wrap;}
+  .drop-text{flex:1;min-width:280px;}
+  .drop-text h2{font-size:clamp(24px,4vw,32px);margin-bottom:16px;}
+  .drop-text p{font-size:15px;color:var(--ink-light);margin-bottom:14px;font-weight:300;}
+  .drop-img{flex:1.3;min-width:300px;}
+  .drop-img img{width:100%;border-radius:12px;box-shadow:0 16px 40px rgba(28,26,22,0.12);}
+  @media (max-width:760px){.drop-flex{flex-direction:column;}}
+
+  /* EBOOK SECTION */
+  .ebook-flex{display:flex;align-items:center;gap:46px;flex-wrap:wrap;}
+  .ebook-cover{flex:0 0 240px;}
+  .book-mock{width:240px;height:340px;border-radius:6px;background:linear-gradient(165deg,var(--teal) 0%, #1E4845 100%);box-shadow:0 24px 50px rgba(28,26,22,0.25);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:26px 22px;color:var(--cream);}
+  .book-mock::before{content:"";position:absolute;top:-40px;right:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,0.05);}
+  .book-eyebrow{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-light);}
+  .book-title{font-family:"Playfair Display",serif;font-size:22px;font-weight:700;line-height:1.2;margin:10px 0;}
+  .book-sub{font-size:11px;font-style:italic;color:#A8CECA;}
+  .book-author{font-size:11px;color:var(--cream);opacity:.8;}
+  .ebook-info{flex:1;min-width:280px;}
+  .ebook-info h2{font-size:clamp(24px,4vw,32px);margin-bottom:10px;}
+  .ebook-price{display:inline-block;background:var(--accent-pale);color:var(--accent);font-weight:700;padding:5px 14px;border-radius:20px;font-size:14px;margin-bottom:16px;}
+  .ebook-info p{font-size:15px;color:var(--ink-light);font-weight:300;margin-bottom:14px;}
+  .ebook-list{list-style:none;margin:18px 0;display:flex;flex-direction:column;gap:8px;}
+  .ebook-list li{font-size:13.5px;color:var(--ink-light);display:flex;gap:10px;align-items:flex-start;}
+  .ebook-list li::before{content:"\2192";color:var(--accent);flex-shrink:0;}
+  @media (max-width:760px){.ebook-flex{flex-direction:column;text-align:center;}.ebook-list li{text-align:left;}}
+
+  /* FOUR INGREDIENTS + OFFERINGS */
+  .ing-img{max-width:420px;margin:0 auto 36px;display:block;border-radius:14px;box-shadow:0 16px 40px rgba(28,26,22,0.12);}
+  .offer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .offer-card{background:var(--warm-white);border:1px solid var(--border);border-radius:12px;padding:28px 24px;display:flex;flex-direction:column;}
+  .offer-icon{font-size:30px;margin-bottom:14px;}
+  .offer-card h3{font-size:18px;margin-bottom:10px;}
+  .offer-card p{font-size:13.5px;color:var(--ink-light);font-weight:300;margin-bottom:18px;flex:1;}
+  @media (max-width:760px){.offer-grid{grid-template-columns:1fr;}}
+
+  /* FOOTER CTA */
+  .footer-cta{background:var(--teal);color:var(--cream);text-align:center;padding:64px 0;}
+  .footer-cta h2{font-size:clamp(24px,4vw,32px);margin-bottom:14px;color:var(--cream);}
+  .footer-cta p{font-size:15px;color:#CFE2DF;font-weight:300;max-width:520px;margin:0 auto 28px;}
+  .footer-cta .btn-primary{background:var(--accent);}
+  .footer-cta .btn-primary:hover{background:#a8632e;}
+  .footer-cta .btn-outline{border-color:var(--cream);color:var(--cream);}
+  .footer-cta .btn-outline:hover{background:var(--cream);color:var(--teal);}
+  .footer-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+
+  footer{background:var(--ink);color:#B8B2A5;text-align:center;padding:30px 0;font-size:12.5px;}
+  footer a{color:#B8B2A5;text-decoration:none;}
+  footer a:hover{color:var(--cream);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-name">Dr. Scott Conkright</div>
+    <div class="nav-links">
+      <a href="#archetypes">The Archetypes</a>
+      <a href="#drop">The Drop</a>
+      <a href="#book">The Book</a>
+      <a href="#offerings">Workshops &amp; Groups</a>
+    </div>
+    <a href="https://scottconkright.com/archetype" class="btn btn-primary nav-cta">Take the Assessment</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow" style="text-align:center;">Feel First &middot; Affect Relational Theory</div>
+    <h1>Discover <em>Your Relationship</em><br>Animal</h1>
+    <p class="sub">Eight innate patterns. One shared purpose: relational safety. Find out which animal you become when connection feels uncertain, and what that pattern is trying to protect.</p>
+    <div class="hero-ctas">
+      <a href="https://scottconkright.com/archetype" class="btn btn-primary">Take the Free Assessment &#x2192;</a>
+    </div>
+    <div class="hero-img">
+      <img src="assets/ecosystem-line.png" alt="The Relationship Archetypes: an ecosystem of connection">
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">How It Works</div>
+      <h2>Three steps to your pattern</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Take the assessment</h3>
+        <p>Thirty statements, about ten minutes. Answer honestly, not how you wish you were.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Meet your animal</h3>
+        <p>See your primary and secondary archetype, your full profile, and who you tend to match with.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Go deeper</h3>
+        <p>Read the Primer, join a workshop, or bring your pattern into a group built around exactly this work.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE EIGHT -->
+<section id="archetypes">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">The Ecosystem</div>
+      <h2>Meet the eight archetypes</h2>
+      <p>Each one is a learned strategy for managing the Drop, the pre-cognitive signal that fires when connection feels uncertain. Most people carry two or three in significant measure.</p>
+    </div>
+    <div class="eight-grid">
+      <div class="eight-card"><span class="eight-emoji">&#x1F436;</span><h4>Puppy</h4><div class="role">The Enthusiast</div><p>Reaches toward connection when the Drop fires.</p></div>
+      <div class="eight-card"><span class="eight-emoji">&#x1F431;</span><h4>Cat</h4><div class="role">The Independent</div><p>Manages exposure through evaluation and distance.</p></div>
+      <div class="eight-card"><span class="eight-emoji">&#x1F415;</span><h4>Sheepdog</h4><div class="role">The Protector</div><p>Routes the Drop into protective action.</p></div>
+      <div class="eight-card"><span class="eight-emoji">&#x1F985;</span><h4>Hawk</h4><div class="role">The Strategist</div><p>Routes the Drop outward into clarity and defense.</p></div>
+      <div class="eight-card"><span class="eight-emoji">&#x1F434;</span><h4>Horse</h4><div class="role">The Steadfast</div><p>Runs at high amplitude in both directions.</p></div>
+      <div class="eight-card"><span class="eight-emoji">&#x1F422;</span><h4>Sea Turtle</h4><div class="role">The Slow-to-Trust</div><p>Manages the Drop through preemptive distance.</p></div>
+      <div class="eight-card"><span class="eight-emoji">&#x1F426;</span><h4>Hummingbird</h4><div class="role">The Adapter</div><p>Moves fast enough to outrun the Drop.</p></div>
+      <div class="eight-card"><span class="eight-emoji">&#x1F994;</span><h4>Hedgehog</h4><div class="role">The Self-Preserver</div><p>Manages the Drop through containment.</p></div>
+    </div>
+    <div style="text-align:center;margin-top:34px;">
+      <a href="https://scottconkright.com/archetype" class="btn btn-amber">Find Out Which One You Are &#x2192;</a>
+    </div>
+  </div>
+</section>
+
+<!-- THE DROP -->
+<section class="alt" id="drop">
+  <div class="wrap">
+    <div class="drop-flex">
+      <div class="drop-text">
+        <div class="eyebrow">The Foundation</div>
+        <h2>What is the Drop?</h2>
+        <p>Something happens in a relationship and your body responds before your mind catches up. A signal. A split-second drop in felt safety your nervous system registers before you have language for it.</p>
+        <p>Each archetype is a characteristic response to that signal, not a personality type. Your archetype is revealed most clearly by what you do after the Drop: reach, withdraw, take charge, scan, ground, shift, armor, or slow down.</p>
+        <p>Awareness creates choice. Choice creates change. Change builds relational safety.</p>
+      </div>
+      <div class="drop-img">
+        <img src="assets/drop-map.png" alt="The Drop Map: eight responses to a moment of disconnection">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE BOOK -->
+<section id="book">
+  <div class="wrap">
+    <div class="ebook-flex">
+      <div class="ebook-cover">
+        <div class="book-mock">
+          <div>
+            <div class="book-eyebrow">Feel First &middot; A.R.T.</div>
+            <div class="book-title">The Relational Animal Archetype Primer</div>
+            <div class="book-sub">An extended guide to your eight patterns</div>
+          </div>
+          <div class="book-author">Dr. Scott Conkright, Psy.D.</div>
+        </div>
+      </div>
+      <div class="ebook-info">
+        <div class="eyebrow">Go Deeper</div>
+        <h2>The Relational Animal Archetype Primer</h2>
+        <div class="ebook-price">$9.99</div>
+        <p>The free brochure gives you the outline. The Primer is the full guide: every archetype explored in depth, the theory behind the Drop, and a practical path for working with your own pattern instead of being run by it.</p>
+        <ul class="ebook-list">
+          <li>A full chapter on each of the eight archetypes, including yours and the ones you love</li>
+          <li>The complete theory behind the Drop and why it fires the way it does</li>
+          <li>The Notice, Name, Choose framework for working with your pattern in real time</li>
+          <li>Guided reflection prompts for understanding your primary and secondary archetype together</li>
+          <li>How archetypes pair, clash, and complement each other in real relationships</li>
+        </ul>
+        <a href="#" class="btn btn-primary">Get the Primer &mdash; $9.99 &#x2192;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKSHOPS / WEBINARS / GROUPS -->
+<section class="alt" id="offerings">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Continue The Work</div>
+      <h2>Build the four ingredients</h2>
+      <p>Every thriving relationship needs relational safety, growth, purpose, and joy. These offerings use your archetype as the starting point for building all four, with yourself and with the people you love.</p>
+    </div>
+    <img src="assets/four-ingredients.png" alt="The Four Ingredients: relational safety, growth and vitality, purpose and direction, joy and connection" class="ing-img">
+    <div class="offer-grid">
+      <div class="offer-card">
+        <div class="offer-icon">&#x1F4DD;</div>
+        <h3>Workshops</h3>
+        <p>Half-day and full-day in-person sessions built around the archetype framework. Learn your pattern, learn the patterns of the people closest to you, and practice the Notice, Name, Choose framework live.</p>
+        <a href="#" class="btn btn-outline">See Upcoming Workshops</a>
+      </div>
+      <div class="offer-card">
+        <div class="offer-icon">&#x1F4BB;</div>
+        <h3>Webinars</h3>
+        <p>Live online sessions for people who want the depth of a workshop without the travel. Smaller, focused topics: one archetype, one dynamic, one skill at a time.</p>
+        <a href="#" class="btn btn-outline">See Upcoming Webinars</a>
+      </div>
+      <div class="offer-card">
+        <div class="offer-icon">&#x1F33F;</div>
+        <h3>Therapy Groups</h3>
+        <p>Ongoing clinical groups for people ready to do real work on their relational pattern, with Dr. Conkright and a small group of others doing the same. Archetype-informed, affect-first, and confidential.</p>
+        <a href="#" class="btn btn-outline">Learn About Groups</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<section class="footer-cta">
+  <div class="wrap">
+    <h2>Start with your pattern.</h2>
+    <p>Thirty questions. Eight archetypes. One honest look at how you manage closeness, distance, and everything in between.</p>
+    <div class="footer-ctas">
+      <a href="https://scottconkright.com/archetype" class="btn btn-primary">Take the Free Assessment</a>
+      <a href="#" class="btn btn-outline">Download the Free Brochure</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Dr. Scott Conkright, Psy.D. &middot; Meaningful Happiness &middot; <a href="https://scottconkright.com">scottconkright.com</a><br>
+    Affect Relational Theory (A.R.T.) &middot; The Meaningful Happiness Podcast &middot; The Relationship Workshops
+  </div>
+</footer>
+
+</body>
+</html>
